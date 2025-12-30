@@ -1,0 +1,40 @@
+[project]
+name = "intellara-agentic-chatbot"
+version = "1.0.0"
+description = "Agentic AI Chatbot for Intellara.org - A command-driven multi-agent system for democratizing education"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.1",
+    "aiohttp>=3.10.10",
+    "supabase>=2.9.0",
+    "python-dotenv>=1.0.1",
+    "asyncio>=3.4.3",
+    "python-multipart>=0.0.20"
+]
+
+[project.scripts]
+start = "main:main"
+dev = "main:dev"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = [
+    "agents",
+    "agents.intent_analyzer",
+    "agents.education_agent",
+    "agents.certification_agent",
+    "agents.product_agent",
+    "agents.support_agent",
+    "agents.orchestrator",
+    "config",
+    "schemas",
+    "services",
+    "utils"
+]
